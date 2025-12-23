@@ -1,0 +1,13 @@
+const ROWS = 6;
+const COLS = 7;
+const DISCONNECTION_TIMER = 30000;
+const BOT_PLAY_TIME = 500;
+const BOT_JOIN_TIME = 10000;
+
+module.exports = {
+  ROWS,
+  COLS,
+  DISCONNECTION_TIMER,
+  BOT_PLAY_TIME,
+  BOT_JOIN_TIME
+}

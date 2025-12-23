@@ -1,0 +1,128 @@
+.game-board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  padding: 0 10px;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.player-disc {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #333;
+}
+
+.player-disc.player1 {
+  background-color: #f44336;
+}
+
+.player-disc.player2 {
+  background-color: #ffeb3b;
+}
+
+.turn-indicator {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.your-turn {
+  color: #4CAF50;
+}
+
+.opponent-turn {
+  color: #ff9800;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  background-color: #2196F3;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.board-row {
+  display: flex;
+  gap: 4px;
+}
+
+.board-cell {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 2px solid #1976D2;
+  transition: background-color 0.2s;
+}
+
+.board-cell.empty {
+  background-color: #fff;
+}
+
+.board-cell.player1 {
+  background-color: #f44336;
+}
+
+.board-cell.player2 {
+  background-color: #ffeb3b;
+}
+
+.column-buttons {
+  display: flex;
+  gap: 4px;
+  padding: 0 10px;
+}
+
+.column-btn {
+  width: 50px;
+  height: 40px;
+  font-size: 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: bold;
+}
+
+.column-btn:hover:not(.disabled) {
+  background-color: #45a049;
+  transform: translateY(-2px);
+}
+
+.column-btn.disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.column-btn:active:not(.disabled) {
+  transform: translateY(0);
+}
+
