@@ -42,32 +42,27 @@ function createGame(player1, player2) {
 
 function checkWin(board, player) {
   const directions = [
-    [0, 1],   // horizontal (right)
-    [1, 0],   // vertical (down)
-    [1, 1],   // diagonal \ (down-right)
-    [1, -1]   // diagonal / (down-left)
+    [0, 1],   
+    [1, 0],   
+    [1, 1],  
+    [1, -1]   
   ];
 
-  // Check every possible starting position for a 4-in-a-row
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
-      // Check each direction from this starting position
       for (let [dr, dc] of directions) {
         let winningCells = [];
         let allMatch = true;
 
-        // Check 4 consecutive cells in this direction
         for (let k = 0; k < 4; k++) {
           const nr = r + dr * k;
           const nc = c + dc * k;
 
-          // Check if within bounds
           if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) {
             allMatch = false;
             break;
           }
 
-          // Check if cell matches the player
           if (board[nr][nc] === player) {
             winningCells.push({ row: nr, col: nc });
           } else {
@@ -76,7 +71,6 @@ function checkWin(board, player) {
           }
         }
 
-        // If we found exactly 4 matching cells, return the winning cells
         if (winningCells.length === 4 && allMatch) {
           return winningCells;
         }

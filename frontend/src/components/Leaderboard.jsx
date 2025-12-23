@@ -23,7 +23,6 @@ function Leaderboard() {
 
   useEffect(() => {
     fetchLeaderboard()
-    // Refresh every 10 seconds
     const interval = setInterval(fetchLeaderboard, 10000)
     return () => clearInterval(interval)
   }, [])

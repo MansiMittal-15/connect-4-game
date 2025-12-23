@@ -58,7 +58,6 @@ function handleMessage(ws, message) {
     const row = dropDisc(game.board, data.column, playerKey);
     if (row === -1) return;
 
-    // Check for win after player's move
     const winningCells = checkWin(game.board, playerKey);
     if (winningCells) {
       console.log(`Player ${playerKey} (${game.players[playerKey].username}) won the game ${game.gameId}`);
@@ -85,7 +84,6 @@ function handleMessage(ws, message) {
 
         dropDisc(game.board, botColumn, "player2");
 
-        // Check for win after bot's move
         const winningCells = checkWin(game.board, "player2");
         if (winningCells) {
           console.log(`Bot (player2) won the game ${game.gameId}`);
@@ -151,8 +149,8 @@ async function endGame(game, winnerKey, winningCells = null) {
   const payload = JSON.stringify({
     type: "GAME_END",
     winner: winnerUsername,
-    board: game.board, // Include the final board state with the last move
-    winningCells: winningCells || null, // Include the winning cells coordinates
+    board: game.board, 
+    winningCells: winningCells || null, 
   });
 
   game.players.player1.ws?.send(payload);

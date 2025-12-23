@@ -43,7 +43,6 @@ function App() {
       console.log('WebSocket disconnected')
       setConnectionStatus('disconnected')
       
-      // Attempt to reconnect if in game
       if (gameState === 'playing' || gameState === 'waiting') {
         setConnectionStatus('reconnecting')
         reconnectTimeoutRef.current = setTimeout(() => {
@@ -92,8 +91,8 @@ function App() {
           ...prev,
           winner: data.winner,
           reason: data.reason,
-          board: data.board || prev?.board, // Update board with final state including last move
-          winningCells: data.winningCells || null // Store winning cells for highlighting
+          board: data.board || prev?.board, 
+          winningCells: data.winningCells || null 
         }))
         setGameState('gameOver')
         break
@@ -101,13 +100,11 @@ function App() {
       case 'RECONNECTED':
         setGameData(prev => {
           if (!prev) {
-            // If no previous game data, we can't determine player number
-            // This shouldn't happen, but handle gracefully
             return {
               gameId: data.gameId,
               board: data.board,
               currentTurn: data.currentTurn,
-              playerNumber: 1, // Default fallback
+              playerNumber: 1, 
               opponent: 'Unknown',
               isMyTurn: data.currentTurn === 'player1'
             }

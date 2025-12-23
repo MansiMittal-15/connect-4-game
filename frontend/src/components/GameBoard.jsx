@@ -20,22 +20,11 @@ function GameBoard({ board, playerNumber, opponent, isMyTurn, onMakeMove, userna
     return opponent
   }
 
-  // Check if a cell is part of the winning line
   const isWinningCell = (rowIndex, colIndex) => {
     if (!winningCells) return false
-    // Board is displayed with row 5 at bottom, row 0 at top
-    // Backend: board[0] = top (empty), board[5] = bottom (where discs land)
-    // Display: We show board[5] at bottom, board[0] at top
-    // So displayed rowIndex = actual rowIndex (no conversion needed)
     return winningCells.some(cell => cell.row === rowIndex && cell.col === colIndex)
   }
 
-  // Display board: row 5 at bottom, row 0 at top
-  // Backend stores: board[0] = top row (empty), board[5] = bottom row (where discs land)
-  // We want: row 5 displayed at bottom, row 0 at top
-  // So we display board in normal order (no reverse)
-  // But since CSS flex-col displays top-to-bottom, board[0] will be at top, board[5] at bottom
-  // This is correct! We just need to make sure the visual matches
   const displayBoard = board
 
   return (

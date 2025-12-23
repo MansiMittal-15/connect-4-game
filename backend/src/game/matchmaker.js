@@ -13,7 +13,6 @@ async function ensurePlayer(username) {
 }
 
 async function matchPlayers(player1, player2) {
-  // Clear any pending bot timeouts
   if (player1.timeout) {
     clearTimeout(player1.timeout);
     player1.timeout = null;
@@ -60,13 +59,11 @@ async function matchPlayers(player1, player2) {
 }
 
 async function matchWithBot(player) {
-  // Remove player from queue
   const index = waitingQueue.findIndex((p) => p.username === player.username);
   if (index !== -1) {
     waitingQueue.splice(index, 1);
   }
 
-  // Check if player's websocket is still connected
   if (player.ws.readyState !== 1) { // 1 = OPEN
     console.log(`[BOT] Player ${player.username} disconnected before bot match`);
     return;
@@ -105,13 +102,11 @@ async function matchWithBot(player) {
 }
 
 async function handleJoin(ws, username) {
-  // Check if player is already in queue
   if (waitingQueue.find((p) => p.username === username)) {
     console.log(`[QUEUE] Player ${username} is already in queue`);
     return;
   }
 
-  // Check if player is already in an active game (for reconnection)
   for (const game of activeGames.values()) {
     if (game.players.player1.username === username || game.players.player2.username === username) {
       console.log(`[RECONNECT] Player ${username} is already in an active game`);
@@ -128,25 +123,19 @@ async function handleJoin(ws, username) {
     timeout: null,
   };
 
-  // ALWAYS set the bot timeout FIRST - every player waits 10 seconds
   player.timeout = setTimeout(() => {
     matchWithBot(player);
   }, BOT_JOIN_TIME);
 
-  // Add player to queue
   waitingQueue.push(player);
   console.log(`[JOIN] Player ${username} joined. Queue size: ${waitingQueue.length}. Will wait ${BOT_JOIN_TIME}ms (${BOT_JOIN_TIME/1000}s) for another player...`);
 
-  // Check if there's another player waiting (after adding this player)
   if (waitingQueue.length >= 2) {
-    // Match the two waiting players immediately
     const player1 = waitingQueue.shift();
     const player2 = waitingQueue.shift();
     
-    // Match them (this will clear their timeouts)
     await matchPlayers(player1, player2);
   }
-  // If only one player, the timeout will fire after 10 seconds and match with bot
 }
 
 module.exports = handleJoin;

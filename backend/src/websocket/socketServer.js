@@ -53,7 +53,7 @@ function handleDisconnect(ws) {
           type: "GAME_END",
           winner: game.players[winner].username,
           reason: "OPPONENT_DISCONNECTED",
-          board: game.board, // Include the final board state
+          board: game.board, 
         })
       );
 
